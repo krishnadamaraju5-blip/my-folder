@@ -1,0 +1,15 @@
+#!/bin/bash
+
+disk_usage=$(df -hT | grep -V Filesystem)
+usage_threshold=20
+server_ip="$(curl http://169.254.169.254/latest/meta-data/local-ipv4)"
+
+while IFS= read -r line; do
+	usage="$(echo $line | awk '{print $6}' | cut -d "%")" #displays the number of how much percentage disk is used
+	partition="$(echo $line | awk '{print $7}'))"         # displays the name of the mount (i.e boot )
+	if [ "$usage" -gt "$usage_threshold" ]; then
+		message+="High Disk Usage on $partition: $usage \n"
+	fi
+done <<<"$disk_usage"
+
+echo -e "message+"

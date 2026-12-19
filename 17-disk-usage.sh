@@ -1,11 +1,11 @@
 
-# Declare the variables
-1. Fist put the command to check disk usage and cut hte first coloumn
-2. Declare disk usage threshold
-3. Declare the server ip 
-4. Now in  while loop in that loop 
-5. first declare usage variable should get the only number of disk usage
-5. Now second declare patition variable should only get the name of the boot
+# # Declare the variables
+# 1. Fist put the command to check disk usage and cut hte first coloumn
+# 2. Declare disk usage threshold
+# 3. Declare the server ip 
+# 4. Now in  while loop in that loop 
+# 5. first declare usage variable should get the only number of disk usage
+# 5. Now second declare patition variable should only get the name of the boot
 
 
 #!/bin/bash

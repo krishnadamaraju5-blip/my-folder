@@ -8,6 +8,8 @@
 5. Now second declare patition variable should only get the name of the boot
 
 
+#!/bin/bash
+
 disk_usage=$(df -hT | grep -v Filesystem)
 usage_threshold=20
 server_ip="$(curl http://169.254.169.254/latest/meta-data/local-ipv4)"

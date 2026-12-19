@@ -14,10 +14,10 @@ server_ip="$(curl http://169.254.169.254/latest/meta-data/local-ipv4)"
 
 while IFS= read -r line
 do
-usage="$(echo $line | awk '{print $6}'))"
+usage="$(echo $line | awk '{print $6}' | cut -d "%" -f1)"
 partition="$(echo $line | awk '{print $7}')"
 if [ "$usage" -gt "$usage_threshold" ]; then
-    message="High Disk usage on $partition: $usage of $server_ip"
+    message+="High Disk usage on $partition: $usage of $server_ip \n"
 fi
 done <<< "$disk_usage"
 
